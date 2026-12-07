@@ -7,6 +7,10 @@ import (
 	"github.com/j3arch/gator/internal/config"
 )
 
+type state struct {
+	cfg *config.Config
+}
+
 func main() {
 	cfg, err := config.Read()
 	if err != nil {
