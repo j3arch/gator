@@ -13,6 +13,6 @@ func handlerLogin(s *state, cmd command) error {
 		return fmt.Errorf("couldn't set current user: %w", err)
 	}
 
-	fmt.Println("User switcher successfully!")
+	fmt.Println("User switched successfully!")
 	return nil
 }
