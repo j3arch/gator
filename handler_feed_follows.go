@@ -40,6 +40,23 @@ func handlerFollow(s *state, cmd command) error {
 }
 
 func handlerListFeedFollows(s *state, cmd command) error {
+	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+	if err != nil {
+		return err
+	}
+
+	feedFollows, err := s.db.GetFeedFollowsForUser(context.Background(), user.ID)
+
+	if len(feedFollows) == 0 {
+		fmt.Println("No feed follows for this user")
+		return nil
+	}
+
+	fmt.Printf("Feed follows for user %s:\n", user.Name)
+	for _, ff := range feedFollows {
+		fmt.Printf("* %s\n", ff.FeedName)
+	}
+
 	return nil
 }
 
