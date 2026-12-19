@@ -9,12 +9,7 @@ import (
 	"github.com/j3arch/gator/internal/database"
 )
 
-func handlerFollow(s *state, cmd command) error {
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return err
-	}
-
+func handlerFollow(s *state, cmd command, user database.User) error {
 	if len(cmd.Args) != 1 {
 		return fmt.Errorf("usage: %s <feed_url>", cmd.Name)
 	}
@@ -39,16 +34,14 @@ func handlerFollow(s *state, cmd command) error {
 	return nil
 }
 
-func handlerListFeedFollows(s *state, cmd command) error {
-	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+func handlerListFeedFollows(s *state, cmd command, user database.User) error {
+	feedFollows, err := s.db.GetFeedFollowsForUser(context.Background(), user.ID)
 	if err != nil {
-		return err
+		return fmt.Errorf("couldn't get feed follows: %w", err)
 	}
 
-	feedFollows, err := s.db.GetFeedFollowsForUser(context.Background(), user.ID)
-
 	if len(feedFollows) == 0 {
-		fmt.Println("No feed follows for this user")
+		fmt.Println("No feed follows found for this user.")
 		return nil
 	}
 
